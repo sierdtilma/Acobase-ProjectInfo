@@ -60,7 +60,7 @@ Pas na certificering zinvol te testen (Microsoft blokkeert dit bewust voor niet-
 
 De visual vraagt momenteel **geen** privileges aan in [`capabilities.json`](capabilities.json) (`privileges: []`) en de certificeringsaudit vindt geen externe verzoeken. AppSource vereist desondanks een privacybeleid-URL in de aanbieding. Voeg je later functionaliteit toe die wél een privilege vereist (bijv. `ExportContent` bij export-knoppen), licht dat dan toe in het privacybeleid en certificeringsformulier.
 
-`npm run package` (pbiviz/webpack) toont welke door Microsoft **aanbevolen** (niet verplichte) features ontbreken. De Power BI-certificeringsaudit meldt momenteel dat Rendering Events ontbreken in de actieve build. De event-aanroepen in `src/visual-LBP-PW0PX6RG.ts` tellen niet mee zolang `pbiviz.json` de visual uit `src/visual.ts` bouwt. Beoordeel de overige aanbevolen features op basis van de meest recente builduitvoer.
+`npm run package` (pbiviz/webpack) toont welke door Microsoft **aanbevolen** features ontbreken. De actieve visual in `src/visual.ts` meldt het begin, het einde en eventuele fouten van elke rendering via de Rendering Events API. Beoordeel de overige aanbevolen features op basis van de meest recente builduitvoer.
 
 ## Stappenplan certificering
 
@@ -98,6 +98,6 @@ git push -u origin main
 
 ## AppSource-publicatiemateriaal
 
-- Voorbeeldrapport: [`PBI example/example project info.pbix`](PBI%20example/example%20project%20info.pbix). Dit offline voorbeeld bevat de Projectinfo-visual versie 1.0.0.21.
+- Voorbeeldrapport: [`PBI example/example project info.pbix`](PBI%20example/example%20project%20info.pbix). Dit offline voorbeeld bevat de Projectinfo-visual versie 1.0.0.22.
 - Privacyverklaring: [`PRIVACY.md`](PRIVACY.md). Gebruik als Partner Center-privacy-URL: `https://github.com/sierdtilma/Acobase-ProjectInfo/blob/main/PRIVACY.md`.
 - Voorwaarden: gebruik de Microsoft Standard Contract voor de Marketplace-aanbieding. De MIT-licentie in deze repository betreft de broncode.
