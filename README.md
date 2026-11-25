@@ -46,6 +46,7 @@ npm audit           # kwetsbaarheden in dependencies
 Nu al te testen, ook zonder certificering:
 - Werkt de visual correct in Power BI Desktop (incl. `File → Export → PDF` vanuit Desktop zelf)?
 - Werkt de visual in Power BI Service (normaal weergeven/interacteren) en in de mobiele app?
+- Verschijnen tooltips bij hover en toetsenbordfocus, filtert een klik andere visuals, en opent rechtsklik/Shift+F10 het contextmenu?
 - Toetsenbordnavigatie en screenreader-ondersteuning (focus states, ARIA waar relevant).
 - Gedrag bij lege data, zeer veel rijen, `null`/lege waarden.
 - Gedrag met Row-Level Security (RLS) ingeschakeld.

@@ -69,16 +69,23 @@ class PaddingCardSettings extends formattingSettings.SimpleCard {
     verticalPadding = new formattingSettings.NumUpDown({ name: "verticalPadding", displayName: "Verticale padding (px)", value: 4 });
     topPadding = new formattingSettings.NumUpDown({ name: "topPadding", displayName: "Boven (px)", value: 12 });
     bottomPadding = new formattingSettings.NumUpDown({ name: "bottomPadding", displayName: "Onder (px)", value: 12 });
-    leftPadding = new formattingSettings.NumUpDown({ name: "leftPadding", displayName: "Links (px)", value: 12 });
-    rightPadding = new formattingSettings.NumUpDown({ name: "rightPadding", displayName: "Rechts (px)", value: 12 });
+    leftPadding = new formattingSettings.NumUpDown({ name: "leftPadding", displayName: "Links/rechts (px)", value: 12 });
     name = "padding";
     displayName = "Padding";
-    slices: FormattingSettingsSlice[] = [this.horizontalPadding, this.verticalPadding, this.topPadding, this.bottomPadding, this.leftPadding, this.rightPadding];
+    slices: FormattingSettingsSlice[] = [this.horizontalPadding, this.verticalPadding, this.topPadding, this.bottomPadding, this.leftPadding];
+}
+
+class RowHeightCardSettings extends formattingSettings.SimpleCard {
+    rowHeight = new formattingSettings.NumUpDown({ name: "rowHeight", displayName: "Rijhoogte (px)", value: 34 });
+    name = "rows";
+    displayName = "Rijen";
+    slices: FormattingSettingsSlice[] = [this.rowHeight];
 }
 
 export class VisualFormattingSettingsModel extends formattingSettings.Model {
     columnsCard = new ColumnsCardSettings();
     linesCard = new LinesCardSettings();
     paddingCard = new PaddingCardSettings();
-    cards = [this.columnsCard, this.linesCard, this.paddingCard];
+    rowsCard = new RowHeightCardSettings();
+    cards = [this.columnsCard, this.linesCard, this.paddingCard, this.rowsCard];
 }

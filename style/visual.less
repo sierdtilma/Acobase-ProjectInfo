@@ -10,6 +10,7 @@
 
 .projectinfo-table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
     overflow: hidden;
@@ -18,13 +19,23 @@
     background: #ffffff;
 }
 
+.projectinfo-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+}
+
 .projectinfo-table th,
 .projectinfo-table td {
+    box-sizing: border-box;
+    height: var(--pi-row-height, 34px);
     padding: var(--pi-vertical-padding, 4px) var(--pi-horizontal-padding, 7px);
     border-right: var(--pi-vertical-line, 1px solid #e5e7eb);
     border-bottom: var(--pi-horizontal-line, 1px solid #e5e7eb);
-    white-space: normal;
-    overflow-wrap: anywhere;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     line-height: 1.2;
 }
 
@@ -52,6 +63,11 @@
     text-align: var(--pi-value-align, left);
     color: var(--pi-value-color, #374151);
     background: var(--pi-value-background, #ffffff);
+}
+
+.projectinfo-table td:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
 }
 
 .projectinfo-empty {
