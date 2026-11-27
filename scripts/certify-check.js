@@ -63,10 +63,8 @@ heading("ESLint");
 // 2. TypeScript type-check
 heading("TypeScript type-check");
 {
-    // --skipLibCheck: node_modules bevat geneste duplicaten van powerbi-visuals-api
-    // (top-level + binnen powerbi-visuals-utils-formattingutils) die anders valse
-    // TS6200/TS2374-conflicten opleveren. De echte pbiviz/webpack-build (npm run package)
-    // heeft hier geen last van en blijft de uiteindelijke waarheid voor compileerbaarheid.
+    // --skipLibCheck voorkomt typefouten in declaraties van afhankelijkheden.
+    // De pbiviz/webpack-build blijft de uiteindelijke controle voor compileerbaarheid.
     const result = runNode(path.join("typescript", "bin", "tsc"), ["--noEmit", "--skipLibCheck"]);
     if (result.status === 0) {
         ok("Geen type-fouten in eigen code");
