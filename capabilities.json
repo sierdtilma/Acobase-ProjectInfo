@@ -24,6 +24,16 @@
         "valueBackgroundColor": { "type": { "fill": { "solid": { "color": true } } } }
       }
     },
+    "title": {
+      "displayName": "Titelrij",
+      "properties": {
+        "text": { "type": { "text": true } },
+        "titleFontFamily": { "type": { "text": true } }, "titleFontSize": { "type": { "numeric": true } },
+        "titleBold": { "type": { "bool": true } }, "titleItalic": { "type": { "bool": true } }, "titleUnderline": { "type": { "bool": true } },
+        "titleAlignment": { "type": { "text": true } }, "titleColor": { "type": { "fill": { "solid": { "color": true } } } },
+        "titleBackgroundColor": { "type": { "fill": { "solid": { "color": true } } } }
+      }
+    },
     "lines": {
       "displayName": "Lijnen",
       "properties": {

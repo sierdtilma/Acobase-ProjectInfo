@@ -50,6 +50,14 @@ class ColumnsCardSettings extends formattingSettings.SimpleCard {
     }
 }
 
+class TitleCardSettings extends formattingSettings.SimpleCard {
+    text = new formattingSettings.TextInput({ name: "text", displayName: "Titeltekst", placeholder: "Voer een titel in", value: "" });
+    textStyle = new TextStyleSettings("title", false);
+    name = "title";
+    displayName = "Titelrij";
+    slices: FormattingSettingsSlice[] = [this.text, ...this.textStyle.slices];
+}
+
 class LinesCardSettings extends formattingSettings.SimpleCard {
     horizontalColor = new formattingSettings.ColorPicker({ name: "horizontalColor", displayName: "Horizontale lijnkleur", value: { value: "#e5e7eb" } });
     horizontalWidth = new formattingSettings.NumUpDown({ name: "horizontalWidth", displayName: "Horizontale lijndikte (px)", value: 1 });
@@ -84,8 +92,9 @@ class RowHeightCardSettings extends formattingSettings.SimpleCard {
 
 export class VisualFormattingSettingsModel extends formattingSettings.Model {
     columnsCard = new ColumnsCardSettings();
+    titleCard = new TitleCardSettings();
     linesCard = new LinesCardSettings();
     paddingCard = new PaddingCardSettings();
     rowsCard = new RowHeightCardSettings();
-    cards = [this.columnsCard, this.linesCard, this.paddingCard, this.rowsCard];
+    cards = [this.columnsCard, this.titleCard, this.linesCard, this.paddingCard, this.rowsCard];
 }

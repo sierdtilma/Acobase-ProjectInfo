@@ -62,10 +62,27 @@ export class Visual implements IVisual {
         const columns = document.createElement("div");
         columns.className = "projectinfo-columns";
 
-        for (const [start, end] of [[0, 3], [3, FIELDS.length]]) {
+        for (const [start, end] of [[0, 2], [2, FIELDS.length]]) {
             const element = document.createElement("table");
             element.className = "projectinfo-table";
             const body = document.createElement("tbody");
+
+            if (start === 0) {
+                const columnGroup = document.createElement("colgroup");
+                const labelColumn = document.createElement("col");
+                labelColumn.className = "projectinfo-label-column";
+                columnGroup.appendChild(labelColumn);
+                columnGroup.appendChild(document.createElement("col"));
+                element.appendChild(columnGroup);
+
+                const row = document.createElement("tr");
+                const title = document.createElement("td");
+                title.className = "projectinfo-title";
+                title.colSpan = 2;
+                title.textContent = this.formattingSettings.titleCard.text.value;
+                row.appendChild(title);
+                body.appendChild(row);
+            }
 
             for (const field of FIELDS.slice(start, end)) {
                 const columnIndex = table.columns.findIndex((column) => Boolean(column.roles?.[field.role]));
@@ -168,6 +185,7 @@ export class Visual implements IVisual {
         const style = this.container.style;
         this.applyTextStyle(style, "label", this.formattingSettings.columnsCard.label);
         this.applyTextStyle(style, "value", this.formattingSettings.columnsCard.value);
+        this.applyTextStyle(style, "title", this.formattingSettings.titleCard.textStyle);
         const lines = this.formattingSettings.linesCard;
         const padding = this.formattingSettings.paddingCard;
         const rows = this.formattingSettings.rowsCard;

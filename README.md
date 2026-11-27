@@ -2,6 +2,8 @@
 
 Power BI custom visual voor het tonen van projectinformatie (project, projectnummer, adviseur, datum metingen, meetnorm).
 
+De linker kolom bevat bovenaan een titelrij over de volledige breedte, gevolgd door Project en Projectnummer. De rechter kolom bevat Adviseur, Datum metingen en Meetnorm. Stel de titeltekst en de tekstopmaak in via **Opmaak > Titelrij**. De titelrij blijft leeg als geen titeltekst is ingevuld; gegevensrijen worden alleen getoond als het bijbehorende veld is toegevoegd.
+
 Doel: dit project certificeren via Microsoft AppSource, zodat de visual via "Get more visuals" / SourceApp beschikbaar wordt zonder tenant-restricties.
 
 ## Ontwikkelen
