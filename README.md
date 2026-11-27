@@ -101,6 +101,6 @@ git push -u origin main
 
 ## AppSource-publicatiemateriaal
 
-- Voorbeeldrapport: [`PBI example/example project info.pbix`](PBI%20example/example%20project%20info.pbix). Dit offline voorbeeld bevat de Projectinfo-visual versie 1.0.0.22.
+- Voorbeeldrapport: [`PBI example/example project info.pbix`](PBI%20example/example%20project%20info.pbix). Dit offline voorbeeld bevat de Projectinfo-visual versie 1.0.0.27.
 - Privacyverklaring: [`PRIVACY.md`](PRIVACY.md). Gebruik als Partner Center-privacy-URL: `https://github.com/sierdtilma/Acobase-ProjectInfo/blob/main/PRIVACY.md`.
 - Voorwaarden: gebruik de Microsoft Standard Contract voor de Marketplace-aanbieding. De MIT-licentie in deze repository betreft de broncode.
