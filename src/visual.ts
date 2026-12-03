@@ -34,6 +34,11 @@ export class Visual implements IVisual {
         this.container = document.createElement("div");
         this.container.className = "projectinfo";
         options.element.appendChild(this.container);
+        options.element.addEventListener("contextmenu", (event) => {
+            if (event.defaultPrevented || this.host.hostCapabilities.allowInteractions === false) return;
+            event.preventDefault();
+            void this.selectionManager.showContextMenu({}, { x: event.clientX, y: event.clientY });
+        });
     }
 
     public update(options: VisualUpdateOptions): void {

@@ -74,12 +74,12 @@ heading("TypeScript type-check");
     }
 }
 
-// 3. npm audit (fails the check on high/critical vulnerabilities)
-heading("npm audit (high/critical)");
+// 3. npm audit (certification requires no moderate or higher vulnerabilities)
+heading("npm audit (moderate/high/critical)");
 {
-    const result = run("npm", ["audit", "--audit-level=high"]);
+    const result = run("npm", ["audit", "--audit-level=moderate"]);
     if (result.status === 0) {
-        ok("Geen high/critical kwetsbaarheden");
+        ok("Geen moderate/high/critical kwetsbaarheden");
     } else {
         fail("npm audit vond kwetsbaarheden (npm audit voor details):");
         console.log(result.stdout || result.stderr);

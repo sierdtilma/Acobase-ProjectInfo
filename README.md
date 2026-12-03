@@ -36,8 +36,9 @@ npm run certify
 Los losse checks:
 
 ```powershell
+npm test            # contextmenu-tests
 npm run lint        # ESLint
-npm run typecheck   # tsc --noEmit
+npm run typecheck   # controleert eigen code; slaat dependency-declaraties over
 npm audit           # kwetsbaarheden in dependencies
 ```
 
@@ -48,9 +49,9 @@ npm audit           # kwetsbaarheden in dependencies
 Nu al te testen, ook zonder certificering:
 - Werkt de visual correct in Power BI Desktop (incl. `File → Export → PDF` vanuit Desktop zelf)?
 - Werkt de visual in Power BI Service (normaal weergeven/interacteren) en in de mobiele app?
-- Verschijnen tooltips bij hover en toetsenbordfocus, filtert een klik andere visuals, en opent rechtsklik/Shift+F10 het contextmenu?
+- Verschijnen tooltips bij hover en toetsenbordfocus, filtert een klik andere visuals, en opent rechtsklik het basiscontextmenu op lege ruimte en het gegevenscontextmenu op een waarde? Test op een waarde ook ContextMenu/Shift+F10.
 - Toetsenbordnavigatie en screenreader-ondersteuning (focus states, ARIA waar relevant).
-- Gedrag bij lege data, zeer veel rijen, `null`/lege waarden.
+- Gedrag bij tekst, `null`/lege waarden, negatieve waarden, minstens 20.000 rijen en getallen van 16 cijfers.
 - Gedrag met Row-Level Security (RLS) ingeschakeld.
 - High-contrast / donker thema van Power BI.
 - Kloppen de screenshots/omschrijving die je in Partner Center gebruikt nog met de huidige visual?
@@ -68,7 +69,7 @@ De visual vraagt momenteel **geen** privileges aan in [`capabilities.json`](capa
 ## Stappenplan certificering
 
 ### Fase A — Code & repository gereedmaken
-1. GitHub-repository aanmaken en pushen (zie hieronder) — repository moet **publiek** zijn, certificering en de support-URL verwijzen ernaar.
+1. Zorg dat het Power BI-reviewteam toegang heeft tot de repository en dat de `certification`-branch exact overeenkomt met de ingediende broncode; een openbare repository is niet verplicht.
 2. `npm run certify` schoon laten draaien (0 fouten); waarschuwingen beoordelen en oplossen.
 3. Echte waarden invullen in [`pbiviz.json`](pbiviz.json): `visual.supportUrl` (zie [`SUPPORT.md`](SUPPORT.md)), `author.email`, `visual.gitHubUrl` (geen `example.com`-placeholders meer).
 4. Handmatige checklist hierboven doorlopen.
@@ -80,7 +81,7 @@ De visual vraagt momenteel **geen** privileges aan in [`capabilities.json`](capa
 
 ### Fase C — Certificering
 8. [Certificeringsformulier](https://learn.microsoft.com/power-bi/developer/visuals/power-bi-custom-visuals-certified) indienen, met link naar deze (publiek toegankelijke) GitHub-repository.
-9. Reageren op eventuele opmerkingen uit de Microsoft-review.
+9. Reageren op eventuele opmerkingen uit de Microsoft-review. Vermeld bij het indienen hoe het pakket uit de bron is gebouwd: `npm run package` verhoogt de versie automatisch, dus een herbouw van dezelfde versie vereist de onderliggende `pbiviz package`-opdracht zonder versie-bump.
 10. Na goedkeuring: visual krijgt de "Certified"-badge en is bruikbaar in Power BI Service/embed/export, ook voor tenants die alleen gecertificeerde visuals toestaan.
 
 ## GitHub-repository opzetten
@@ -93,7 +94,7 @@ git branch -M main
 git push -u origin main
 ```
 
-(Repository is aangemaakt op github.com als **publieke** repository `Acobase-ProjectInfo` — vereist voor certificering en voor de support-/gitHubUrl in [`pbiviz.json`](pbiviz.json).)
+(Repository `Acobase-ProjectInfo` is openbaar; dit is niet verplicht voor certificering, maar de support-URL moet wel toegankelijk zijn.)
 
 ## Support-pagina
 
@@ -101,6 +102,7 @@ git push -u origin main
 
 ## AppSource-publicatiemateriaal
 
-- Voorbeeldrapport: [`PBI example/example project info.pbix`](PBI%20example/example%20project%20info.pbix). Dit offline voorbeeld bevat de Projectinfo-visual versie 1.0.0.28.
+- Voorbeeldrapport: [`PBI example/example project info.pbix`](PBI%20example/example%20project%20info.pbix). Het voorbeeld bevat Projectinfo 1.0.0.29 en heeft een tekstvak met gebruikstips. Controleer bij elke release dat de visual overeenkomt met de pakketversie en dat het rapport offline werkt.
+- Screenshot: [`screenshots/projectinfo-appsource-1.0.0.29.png`](screenshots/projectinfo-appsource-1.0.0.29.png) is een scherpe opname van de bijgewerkte visual op een canvas van 1366 x 768 pixels. Vervang screenshot 2 in Partner Center en gebruik geen vertrouwelijke gegevens.
 - Privacyverklaring: [`PRIVACY.md`](PRIVACY.md). Gebruik als Partner Center-privacy-URL: `https://github.com/sierdtilma/Acobase-ProjectInfo/blob/main/PRIVACY.md`.
 - Voorwaarden: gebruik de Microsoft Standard Contract voor de Marketplace-aanbieding. De MIT-licentie in deze repository betreft de broncode.
